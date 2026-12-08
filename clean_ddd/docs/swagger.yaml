@@ -1,0 +1,53 @@
+basePath: /api
+definitions:
+  commands.RegisterUserCommand:
+    properties:
+      identifier:
+        description: Email or phone
+        type: string
+      name:
+        type: string
+      password:
+        type: string
+    type: object
+  responses.CreateUserResponse:
+    properties:
+      token:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: WayFind API service
+  title: WayFind API
+  version: "1.0"
+paths:
+  /users:
+    post:
+      consumes:
+      - application/json
+      description: Register a new user
+      parameters:
+      - description: User payload
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/commands.RegisterUserCommand'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/responses.CreateUserResponse'
+      summary: Create a user
+      tags:
+      - users
+securityDefinitions:
+  BearerAuth:
+    description: Type "Bearer" followed by a space and your JWT token.
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

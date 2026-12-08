@@ -1,0 +1,12 @@
+flowchart TB
+    API[Api Layer]
+    APP[Application Layer]
+    DOMAIN[Domain Layer]
+    DOMAIN_Service[DOMAIN Service Layer]
+    Persistence[Persistence Layer]
+
+    API --> APP
+    APP --> DOMAIN
+    APP --> DOMAIN_Service
+    DOMAIN_Service --> DOMAIN
+    Persistence --> DOMAIN

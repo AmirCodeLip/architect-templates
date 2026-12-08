@@ -1,0 +1,43 @@
+package domain_models
+
+import (
+	"clean_ddd_module/domain/roles/domain_models"
+	uvo "clean_ddd_module/domain/users/value_objects"
+	"clean_ddd_module/pkg"
+)
+
+type User struct {
+	pkg.AggregateRoot[uvo.UserID]
+	email  *uvo.Email
+	phone  *uvo.Phone
+	status uvo.Status
+	roles  []domain_models.Role
+}
+
+func NewUser(id uvo.UserID, name string, email *uvo.Email, phone *uvo.Phone) (*User, error) {
+	// if userName == "" {
+	// 	return nil, errors.New("role name is required")
+	// }
+	return &User{
+		status: uvo.StatusActive,
+		email:  email,
+		phone:  phone,
+		roles:  []domain_models.Role{},
+	}, nil
+}
+
+func (u *User) GetStatus() uvo.Status {
+	return u.status
+}
+
+func (r *User) Email() *uvo.Email { return r.email }
+
+func (r *User) Phone() *uvo.Phone { return r.phone }
+
+func (u *User) GetRoles() []domain_models.Role {
+	return u.roles
+}
+
+func (u *User) AddRole(r domain_models.Role) {
+	u.roles = append(u.roles, r)
+}

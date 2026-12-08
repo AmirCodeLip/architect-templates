@@ -1,0 +1,21 @@
+# Agent instructions
+
+## Graphify
+
+- Use the Graphify skill for codebase architecture and relationship questions when the graph is available; verify details against source files.
+- After modifying code, run `graphify update .` from the project root to keep `graphify-out/` current.
+
+## Read All Sub Rules
+Read all sub dirs and rules before start.
+1. domain\AGENTS.md
+
+## Important Rules
+
+1. Always inspect the existing project structure before creating files.
+2. Follow existing naming conventions and coding styles.
+3. Do not create duplicate classes or files.
+4. Do not put business logic inside persistence.
+5. Domain entities must not depend on persistence or application.
+6. Do not move or modify unrelated files.
+7. If the requested implementation conflicts with these rules, explain the conflict before proceeding.
+8. Never create a new folder if an appropriate existing folder already exists.
