@@ -3,9 +3,8 @@ package main
 import (
 	api "clean_ddd_module/api"
 	rg_command_handlers "clean_ddd_module/application/users"
+	"clean_ddd_module/infrastructure/security"
 	memory_repos "clean_ddd_module/persistence/memory/users"
-	"clean_ddd_module/persistence/server_configs"
-	"clean_ddd_module/pkg"
 	"net/http"
 
 	"go.uber.org/fx"
@@ -23,19 +22,19 @@ import (
 func main() {
 	fx.New(
 		fx.Provide(
-			func() (pkg.PasswordHasher, error) {
-				hasher, err := pkg.NewHMACPasswordHasher("my-super-secret-key")
+			func() (rg_command_handlers.PasswordHasher, error) {
+				hasher, err := security.NewHMACPasswordHasher("my-super-secret-key")
 
 				return hasher, err
 			},
-			server_configs.NewGinEngine,
-			server_configs.NewHTTPServer,
+			api.NewGinEngine,
+			api.NewHTTPServer,
 			memory_repos.NewMemoryUserRepo,
 			rg_command_handlers.NewRegisterUserHandler,
 			api.NewUserHandler,
 		),
 		fx.Invoke(
-			server_configs.RegisterRoutes,
+			api.RegisterRoutes,
 			func(*http.Server) {},
 		),
 	).Run()

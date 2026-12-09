@@ -19,10 +19,11 @@ func NewUser(id uvo.UserID, name string, email *uvo.Email, phone *uvo.Phone) (*U
 	// 	return nil, errors.New("role name is required")
 	// }
 	return &User{
-		status: uvo.StatusActive,
-		email:  email,
-		phone:  phone,
-		roles:  []domain_models.Role{},
+		AggregateRoot: pkg.NewAggregateRoot(id),
+		status:        uvo.StatusActive,
+		email:         email,
+		phone:         phone,
+		roles:         []domain_models.Role{},
 	}, nil
 }
 

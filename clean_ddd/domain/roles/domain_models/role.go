@@ -4,8 +4,8 @@ import (
 	permissions_dm "clean_ddd_module/domain/permissions/domain_models"
 	rvo "clean_ddd_module/domain/roles/value_objects"
 	"errors"
+	"github.com/google/uuid"
 	"time"
-	"uuid"
 )
 
 type Role struct {

@@ -1,7 +1,6 @@
 package commands
 
 import (
-	"clean_ddd_module/pkg"
 	"context"
 	"errors"
 	"fmt"
@@ -22,12 +21,12 @@ var (
 // Handler
 type RegisterUserHandler struct {
 	userRepo users.UserRepository
-	hasher   pkg.PasswordHasher
+	hasher   PasswordHasher
 }
 
 func NewRegisterUserHandler(
 	userRepo users.UserRepository,
-	hasher pkg.PasswordHasher,
+	hasher PasswordHasher,
 ) *RegisterUserHandler {
 	return &RegisterUserHandler{
 		userRepo: userRepo,

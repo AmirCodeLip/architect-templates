@@ -13,6 +13,7 @@
 
 Read all sub dirs and rules before start.
 1. domain\AGENTS.md
+2. persistence\AGENTS.md
 
 ## Important Rules
 

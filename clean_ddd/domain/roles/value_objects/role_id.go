@@ -2,7 +2,7 @@ package value_objects
 
 import (
 	"fmt"
-	"uuid"
+	"github.com/google/uuid"
 )
 
 type RoleID struct {
@@ -28,7 +28,7 @@ func (r RoleID) String() string {
 }
 
 func (r RoleID) IsZero() bool {
-	return r.value == uuid.Nil()
+	return r.value == uuid.Nil
 }
 
 func (r RoleID) Equal(other RoleID) bool {
