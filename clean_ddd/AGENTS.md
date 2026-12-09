@@ -5,7 +5,12 @@
 - Use the Graphify skill for codebase architecture and relationship questions when the graph is available; verify details against source files.
 - After modifying code, run `graphify update .` from the project root to keep `graphify-out/` current.
 
+## When implementing a new feature, use the following variable:
+
+{FeatureName}: The name of the feature (e.g., Airports, Flights, Hotels).
+
 ## Read All Sub Rules
+
 Read all sub dirs and rules before start.
 1. domain\AGENTS.md
 

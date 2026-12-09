@@ -10,4 +10,4 @@ Follow these rules whenever creating or modifying code, inside domain.
 - When creating a Value Object, place it inside `{FeatureName}/value_objectss/`.
 - When creating an Enum, place it inside `{FeatureName}/enums/`.
 - When creating Domain Events, place them inside `{FeatureName}/events/`.
-- Domain interfaces must be placed inside `{FeatureName}/interfaces/`.
+- Domain repositories must be placed inside `{FeatureName}/`.

@@ -1,0 +1,254 @@
+{
+  ".vscode/launch.json": {
+    "mtime": 1793398144.3758671,
+    "seen": 1796776216.6706681,
+    "ast_hash": "5ae76cd8ecb14a91a77cb563404e2304",
+    "semantic_hash": ""
+  },
+  "api/health_check.go": {
+    "mtime": 1793486592.5761476,
+    "seen": 1796776216.670681,
+    "ast_hash": "9b4b8404add1c1f5c7eabd95f9774a78",
+    "semantic_hash": ""
+  },
+  "api/register_handler.go": {
+    "mtime": 1796773154.496723,
+    "seen": 1796776216.6706865,
+    "ast_hash": "ea12416d8133e56774e1b259378ed4df",
+    "semantic_hash": ""
+  },
+  "application/users/commands/register_user_command.go": {
+    "mtime": 1793633806.5006819,
+    "seen": 1796776216.6706898,
+    "ast_hash": "c6a31e4a6cebdb0109f7b29fa7d089d8",
+    "semantic_hash": ""
+  },
+  "application/users/register_user_handler.go": {
+    "mtime": 1796773162.2510526,
+    "seen": 1796776216.6706927,
+    "ast_hash": "d58b572046eda7aaaef61a80024f5882",
+    "semantic_hash": ""
+  },
+  "application/users/responses/RegisterUserResponse.go": {
+    "mtime": 1793633853.0733428,
+    "seen": 1796776216.670695,
+    "ast_hash": "8997b1b3e6c87e7815cc6b5b7287944c",
+    "semantic_hash": ""
+  },
+  "cmd/main.go": {
+    "mtime": 1796773405.9799972,
+    "seen": 1796776216.670698,
+    "ast_hash": "45b65791eb3438adc4f7c2a69b918091",
+    "semantic_hash": ""
+  },
+  "docs/docs.go": {
+    "mtime": 1793633855.602818,
+    "seen": 1796776216.6707006,
+    "ast_hash": "23458bde385de8f9fb8bee8de43b828f",
+    "semantic_hash": ""
+  },
+  "docs/swagger.json": {
+    "mtime": 1793633855.6033535,
+    "seen": 1796776216.670703,
+    "ast_hash": "a407d6174b7802800a9cd42d96b61c46",
+    "semantic_hash": ""
+  },
+  "docs/swagger.yaml": {
+    "mtime": 1793633855.6055841,
+    "seen": 1796776216.670705,
+    "ast_hash": "121c404d2b266a315b52d8f9ebf17d41",
+    "semantic_hash": ""
+  },
+  "domain/access/domain_models/policy.go": {
+    "mtime": 1796772555.21837,
+    "seen": 1796776216.6707072,
+    "ast_hash": "0476d2c80c567305d538c22da8ca524e",
+    "semantic_hash": ""
+  },
+  "domain/access/errors.go": {
+    "mtime": 1792186060.4183047,
+    "seen": 1796776216.6707096,
+    "ast_hash": "33f16a588b14b9f9fb32934ab8067d1e",
+    "semantic_hash": ""
+  },
+  "domain/access/services/service.go": {
+    "mtime": 1796772519.3994744,
+    "seen": 1796776216.670712,
+    "ast_hash": "7c8cbe009ac49abe539a08eca0685486",
+    "semantic_hash": ""
+  },
+  "domain/airports/airport_repository.go": {
+    "mtime": 1796776121.936588,
+    "seen": 1796776216.6707149,
+    "ast_hash": "1234f66cadfc6bbe3cb3f72d4ccb74f1",
+    "semantic_hash": ""
+  },
+  "domain/airports/domain_models/airport.go": {
+    "mtime": 1796776121.936588,
+    "seen": 1796776216.670717,
+    "ast_hash": "3e41fd408d0a8abc954ebc969dbf2e5d",
+    "semantic_hash": ""
+  },
+  "domain/permissions/domain_models/permission.go": {
+    "mtime": 1796771493.875497,
+    "seen": 1796776216.670719,
+    "ast_hash": "adf5630a71a9e7bdb9bc4c1f78c34da1",
+    "semantic_hash": ""
+  },
+  "domain/roles/domain_models/role.go": {
+    "mtime": 1796772555.628022,
+    "seen": 1796776216.6707222,
+    "ast_hash": "fcb53838c788a6711e5a0038ff527b62",
+    "semantic_hash": ""
+  },
+  "domain/roles/role_repository.go": {
+    "mtime": 1796772555.213519,
+    "seen": 1796776216.6707244,
+    "ast_hash": "917dee6e85f7be644975fd1fa33af2b5",
+    "semantic_hash": ""
+  },
+  "domain/roles/value_objects/role_id.go": {
+    "mtime": 1796771504.6234648,
+    "seen": 1796776216.6707265,
+    "ast_hash": "f97ae0a1af9d2ba826103c1d85fe6f0f",
+    "semantic_hash": ""
+  },
+  "domain/users/domain_models/user.go": {
+    "mtime": 1796772555.2279136,
+    "seen": 1796776216.6707287,
+    "ast_hash": "c6e3a6d729d996a9f3a2bbebaa94f830",
+    "semantic_hash": ""
+  },
+  "domain/users/errors/errors.go": {
+    "mtime": 1796772749.8660805,
+    "seen": 1796776216.6707308,
+    "ast_hash": "be203bce54e545b7c3782616e68de2f9",
+    "semantic_hash": ""
+  },
+  "domain/users/user_repository.go": {
+    "mtime": 1796772439.00044,
+    "seen": 1796776216.6707327,
+    "ast_hash": "bff40ca73561ee3479711b2077a04b62",
+    "semantic_hash": ""
+  },
+  "domain/users/value_objects/email.go": {
+    "mtime": 1796772555.2229564,
+    "seen": 1796776216.6707356,
+    "ast_hash": "5406207d0848e81cb2218bd9e2516c4c",
+    "semantic_hash": ""
+  },
+  "domain/users/value_objects/parse_identifier.go": {
+    "mtime": 1796772555.2279136,
+    "seen": 1796776216.670738,
+    "ast_hash": "bad09dcef5ab87c9ead4a0c79ff3be34",
+    "semantic_hash": ""
+  },
+  "domain/users/value_objects/phone.go": {
+    "mtime": 1796771504.6234648,
+    "seen": 1796776216.67074,
+    "ast_hash": "dd7c860156ff77a0ee8d1b88f677d5a6",
+    "semantic_hash": ""
+  },
+  "domain/users/value_objects/status.go": {
+    "mtime": 1796771504.6234648,
+    "seen": 1796776216.670742,
+    "ast_hash": "5cb262fc6adecda6c3766c56c5b96cdb",
+    "semantic_hash": ""
+  },
+  "domain/users/value_objects/user_id.go": {
+    "mtime": 1796771504.619085,
+    "seen": 1796776216.6707437,
+    "ast_hash": "1ab578f9b9b6243e1208fcea8102dcfd",
+    "semantic_hash": ""
+  },
+  "go.mod": {
+    "mtime": 1796768881.3924708,
+    "seen": 1796776216.6707458,
+    "ast_hash": "2a8d6d0b8e7ced141667084e673d2e31",
+    "semantic_hash": ""
+  },
+  "persistence.tests/roles_test/service_test.go": {
+    "mtime": 1796772660.1508405,
+    "seen": 1796776216.670748,
+    "ast_hash": "028f1970b99f13af77a94133c7939bcc",
+    "semantic_hash": ""
+  },
+  "persistence/memory/roles/memory_role_repo.go": {
+    "mtime": 1796772589.0043583,
+    "seen": 1796776216.6707497,
+    "ast_hash": "c4428940b58ede7211854314d631a90d",
+    "semantic_hash": ""
+  },
+  "persistence/memory/users/memory_user_repo.go": {
+    "mtime": 1796772686.1111069,
+    "seen": 1796776216.6707518,
+    "ast_hash": "62fdc0d55ee38842332f0a5d13d853ac",
+    "semantic_hash": ""
+  },
+  "persistence/server_configs/router.go": {
+    "mtime": 1796773417.2262304,
+    "seen": 1796776216.6707535,
+    "ast_hash": "3bcf8fe0c01339ee5bbb57abfd33f0a5",
+    "semantic_hash": ""
+  },
+  "persistence/server_configs/server.go": {
+    "mtime": 1793487313.7089972,
+    "seen": 1796776216.670756,
+    "ast_hash": "9032745a62ccbd16ba7d1acec75a616c",
+    "semantic_hash": ""
+  },
+  "pkg/aggregate_root.go": {
+    "mtime": 1793039306.592901,
+    "seen": 1796776216.6707582,
+    "ast_hash": "b269db14a76dd49dc8de6fdd00effe38",
+    "semantic_hash": ""
+  },
+  "pkg/guard.go": {
+    "mtime": 1792534496.3459067,
+    "seen": 1796776216.6707602,
+    "ast_hash": "983671e2df2ce63db1f618c392282cf9",
+    "semantic_hash": ""
+  },
+  "pkg/password_hasher.go": {
+    "mtime": 1793737266.2165692,
+    "seen": 1796776216.6707623,
+    "ast_hash": "a968a40910f54ca35b81ccef1e5db867",
+    "semantic_hash": ""
+  },
+  "service_test.go": {
+    "mtime": 1792186275.508431,
+    "seen": 1796776216.6707647,
+    "ast_hash": "17b18caecc5a68340824a0307d02f2ba",
+    "semantic_hash": ""
+  },
+  ".github/copilot-instructions.md": {
+    "mtime": 1796770970.428256,
+    "seen": 1796776216.6707668,
+    "ast_hash": "0322178cda7f9e3b46258e72a51cd549",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1796774292.1811824,
+    "seen": 1796776216.670769,
+    "ast_hash": "ce3b6319c1c9fde2ed680ade378fc6a8",
+    "semantic_hash": ""
+  },
+  "docs/value-objects.md": {
+    "mtime": 1792169632.3628242,
+    "seen": 1796776216.670771,
+    "ast_hash": "c63d30d4769bfb9d7d065f949f988708",
+    "semantic_hash": ""
+  },
+  "domain/AGENTS.md": {
+    "mtime": 1796774414.5002704,
+    "seen": 1796776216.6707733,
+    "ast_hash": "09a70f0905843abf206395fe547b8a3d",
+    "semantic_hash": ""
+  },
+  "docs/architecture.png": {
+    "mtime": 1793398007.257699,
+    "seen": 1796776216.6707754,
+    "ast_hash": "323d0a606362b32d082bf0172f818843",
+    "semantic_hash": ""
+  }
+}

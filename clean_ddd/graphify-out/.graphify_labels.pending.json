@@ -1,0 +1,16 @@
+{
+  "0": "User",
+  "1": "Role",
+  "2": "main.go",
+  "3": "aggregate_root.go",
+  "4": "register_user_handler.go",
+  "5": "password_hasher.go",
+  "6": "role.go",
+  "7": "Value Objects in DDD with Go",
+  "8": "Airport",
+  "9": "policy.go",
+  "10": "Agent instructions",
+  "11": "AI Development Instructions",
+  "12": "copilot-instructions.md",
+  "13": "clean_ddd_module"
+}
