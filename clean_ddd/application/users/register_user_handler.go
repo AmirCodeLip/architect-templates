@@ -20,12 +20,12 @@ var (
 
 // Handler
 type RegisterUserHandler struct {
-	userRepo users.UserRepository
+	userRepo users.IUserRepository
 	hasher   PasswordHasher
 }
 
 func NewRegisterUserHandler(
-	userRepo users.UserRepository,
+	userRepo users.IUserRepository,
 	hasher PasswordHasher,
 ) *RegisterUserHandler {
 	return &RegisterUserHandler{

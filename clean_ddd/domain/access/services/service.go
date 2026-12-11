@@ -11,17 +11,17 @@ import (
 
 // Service is the domain service that evaluates access rules.
 type AccessService struct {
-	users users.UserRepository
-	roles roles.RoleRepository
+	usersRepo users.IUserRepository
+	rolesRepo roles.RoleRepository
 }
 
-func NewAccessService(u users.UserRepository, r roles.RoleRepository) *AccessService {
-	return &AccessService{users: u, roles: r}
+func NewAccessService(u users.IUserRepository, r roles.RoleRepository) *AccessService {
+	return &AccessService{usersRepo: u, rolesRepo: r}
 }
 
 // Check verifies whether the user can perform the given permission.
 func (s *AccessService) Check(ctx context.Context, userID uvo.UserID, perm permissions_dm.Permission) error {
-	u, err := s.users.FindByID(ctx, userID)
+	u, err := s.usersRepo.FindByID(ctx, userID)
 	if err != nil {
 		return err
 	}
@@ -29,7 +29,7 @@ func (s *AccessService) Check(ctx context.Context, userID uvo.UserID, perm permi
 		return access.ErrUserInactive
 	}
 	for _, role := range u.GetRoles() {
-		r, err := s.roles.FindByID(ctx, role.ID())
+		r, err := s.rolesRepo.FindByID(ctx, role.ID())
 		if err != nil {
 			continue
 		}
@@ -42,13 +42,13 @@ func (s *AccessService) Check(ctx context.Context, userID uvo.UserID, perm permi
 
 // EffectivePermissions returns the union of permissions from all user's roles.
 func (s *AccessService) EffectivePermissions(ctx context.Context, userID uvo.UserID) ([]permissions_dm.Permission, error) {
-	u, err := s.users.FindByID(ctx, userID)
+	u, err := s.usersRepo.FindByID(ctx, userID)
 	if err != nil {
 		return nil, err
 	}
 	seen := make(map[permissions_dm.Permission]struct{})
 	for _, role := range u.GetRoles() {
-		r, err := s.roles.FindByID(ctx, role.ID())
+		r, err := s.rolesRepo.FindByID(ctx, role.ID())
 		if err != nil {
 			continue
 		}

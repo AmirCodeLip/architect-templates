@@ -17,7 +17,7 @@ type MemoryUserRepo struct {
 	storePhone map[uvo.Phone]*domain_models.User
 }
 
-func NewMemoryUserRepo() users.UserRepository {
+func NewMemoryUserRepo() users.IUserRepository {
 	return &MemoryUserRepo{
 		storeID:    make(map[uvo.UserID]*domain_models.User),
 		storeEmail: make(map[uvo.Email]*domain_models.User),

@@ -6,7 +6,7 @@ import (
 	"context"
 )
 
-type UserRepository interface {
+type IUserRepository interface {
 	FindByID(ctx context.Context, id uvo.UserID) (*domain_models.User, error)
 	FindByEmail(ctx context.Context, email uvo.Email) (*domain_models.User, error)
 	FindByIdentifier(ctx context.Context, identifier uvo.Identifier) (*domain_models.User, error)
