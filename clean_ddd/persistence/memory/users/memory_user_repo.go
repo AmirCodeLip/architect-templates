@@ -6,7 +6,6 @@ import (
 	uerrors "clean_ddd_module/domain/users/errors"
 	uvo "clean_ddd_module/domain/users/value_objects"
 	"context"
-	"errors"
 	"sync"
 )
 
@@ -30,7 +29,7 @@ func (r *MemoryUserRepo) FindByID(ctx context.Context, id uvo.UserID) (*domain_m
 	defer r.mu.RUnlock()
 	rl, ok := r.storeID[id]
 	if !ok {
-		return nil, errors.New("user not found")
+		return nil, uerrors.ErrUserNotFound
 	}
 	return rl, nil
 }
@@ -40,7 +39,7 @@ func (r *MemoryUserRepo) FindByEmail(ctx context.Context, email uvo.Email) (*dom
 	defer r.mu.RUnlock()
 	rl, ok := r.storeEmail[email]
 	if !ok {
-		return nil, errors.New("user not found")
+		return nil, uerrors.ErrUserNotFound
 	}
 	return rl, nil
 }
@@ -48,6 +47,19 @@ func (r *MemoryUserRepo) FindByEmail(ctx context.Context, email uvo.Email) (*dom
 func (r *MemoryUserRepo) Add(ctx context.Context, user *domain_models.User) error {
 	r.mu.Lock()
 	defer r.mu.Unlock()
+	if _, exists := r.storeID[user.ID()]; exists {
+		return uerrors.ErrUserAlreadyRegistered
+	}
+	if email := user.Email(); email != nil {
+		if _, exists := r.storeEmail[*email]; exists {
+			return uerrors.ErrUserAlreadyRegistered
+		}
+	}
+	if phone := user.Phone(); phone != nil {
+		if _, exists := r.storePhone[*phone]; exists {
+			return uerrors.ErrUserAlreadyRegistered
+		}
+	}
 	r.storeID[user.ID()] = user
 	phone := user.Phone()
 	if phone != nil {

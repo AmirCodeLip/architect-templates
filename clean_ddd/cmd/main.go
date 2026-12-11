@@ -5,7 +5,10 @@ import (
 	rg_command_handlers "clean_ddd_module/application/users"
 	"clean_ddd_module/infrastructure/security"
 	memory_repos "clean_ddd_module/persistence/memory/users"
+	"fmt"
 	"net/http"
+	"os"
+	"time"
 
 	"go.uber.org/fx"
 )
@@ -23,19 +26,41 @@ func main() {
 	fx.New(
 		fx.Provide(
 			func() (rg_command_handlers.PasswordHasher, error) {
-				hasher, err := security.NewHMACPasswordHasher("my-super-secret-key")
-
-				return hasher, err
+				secret, err := requiredSecret("PASSWORD_HASH_SECRET")
+				if err != nil {
+					return nil, err
+				}
+				return security.NewHMACPasswordHasher(secret)
+			},
+			func() (rg_command_handlers.TokenIssuer, error) {
+				secret, err := requiredSecret("JWT_SECRET")
+				if err != nil {
+					return nil, err
+				}
+				return security.NewJWTTokenIssuer(secret, 15*time.Minute)
 			},
 			api.NewGinEngine,
 			api.NewHTTPServer,
 			memory_repos.NewMemoryUserRepo,
 			rg_command_handlers.NewRegisterUserHandler,
+			rg_command_handlers.NewLoginUserHandler,
 			api.NewUserHandler,
+			api.NewLoginHandler,
 		),
 		fx.Invoke(
 			api.RegisterRoutes,
 			func(*http.Server) {},
 		),
 	).Run()
+}
+
+func requiredSecret(name string) (string, error) {
+	secret, ok := os.LookupEnv(name)
+	if !ok {
+		return "", fmt.Errorf("%s must be set", name)
+	}
+	if len(secret) < 32 {
+		return "", fmt.Errorf("%s must be at least 32 bytes", name)
+	}
+	return secret, nil
 }

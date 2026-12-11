@@ -12,7 +12,7 @@ func TestNewUserPreservesID(t *testing.T) {
 		t.Fatal(err)
 	}
 	id := uvo.GenerateUserID()
-	user, err := domain_models.NewUser(id, "User", &email, nil)
+	user, err := domain_models.NewUser(id, "User", &email, nil, "password-hash")
 	if err != nil {
 		t.Fatal(err)
 	}

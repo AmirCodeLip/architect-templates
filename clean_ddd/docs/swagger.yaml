@@ -3,14 +3,25 @@ definitions:
   commands.RegisterUserCommand:
     properties:
       identifier:
-        description: Email or phone
         type: string
       name:
         type: string
       password:
         type: string
     type: object
+  commands.LoginUserCommand:
+    properties:
+      identifier:
+        type: string
+      password:
+        type: string
+    type: object
   responses.CreateUserResponse:
+    properties:
+      user_id:
+        type: string
+    type: object
+  responses.LoginUserResponse:
     properties:
       token:
         type: string
@@ -22,6 +33,34 @@ info:
   title: WayFind API
   version: "1.0"
 paths:
+  /users/login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticate with an email or phone number and password
+      parameters:
+      - description: Login credentials
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/commands.LoginUserCommand'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/responses.LoginUserResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            type: object
+            additionalProperties:
+              type: string
+      summary: Log in a user
+      tags:
+      - users
   /users:
     post:
       consumes:

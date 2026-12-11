@@ -1,16 +1,18 @@
 {
   "0": "User",
-  "1": "Permission",
-  "2": "main.go",
+  "1": "Add New Feature",
+  "2": "IUserRepository",
   "3": "aggregate_root.go",
   "4": "register_user_handler.go",
   "5": "main.go",
   "6": "role.go",
   "7": "Value Objects in DDD with Go",
-  "8": "Airport",
-  "9": "EmailIdentifier",
+  "8": "Add New Feature",
+  "9": "AI Development Instructions",
   "10": "Agent instructions",
   "11": "AI Development Instructions",
   "12": "copilot-instructions.md",
-  "13": "clean_ddd_module"
+  "13": "clean_ddd_module",
+  "14": "AI Development Instructions",
+  "15": ".Issue"
 }

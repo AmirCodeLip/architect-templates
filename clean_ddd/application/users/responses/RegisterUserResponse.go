@@ -1,5 +1,5 @@
 package responses
 
 type CreateUserResponse struct {
-	Token string
+	UserID string `json:"user_id"`
 }
