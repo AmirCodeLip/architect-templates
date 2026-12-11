@@ -9,6 +9,11 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+type LoginUserRequest struct {
+	Identifier string `json:"identifier" binding:"required"`
+	Password   string `json:"password" binding:"required"`
+}
+
 type LoginHandler struct {
 	login *userUC.LoginUserHandler
 }
@@ -23,12 +28,12 @@ func NewLoginHandler(login *userUC.LoginUserHandler) *LoginHandler {
 // @Tags         users
 // @Accept       json
 // @Produce      json
-// @Param        body  body  commands.LoginUserCommand  true  "Login credentials"
+// @Param        body  body  LoginUserRequest  true  "Login credentials"
 // @Success      200   {object}  responses.LoginUserResponse
 // @Failure      401   {object}  map[string]string
 // @Router       /users/login [post]
 func (h *LoginHandler) LoginHandler(c *gin.Context) {
-	var req userCommands.LoginUserCommand
+	var req LoginUserRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{
 			"error":   "invalid request",
@@ -37,7 +42,10 @@ func (h *LoginHandler) LoginHandler(c *gin.Context) {
 		return
 	}
 
-	response, err := h.login.Handle(c.Request.Context(), req)
+	response, err := h.login.Handle(c.Request.Context(), userCommands.LoginUserCommand{
+		Identifier: req.Identifier,
+		Password:   req.Password,
+	})
 	if errors.Is(err, userUC.ErrInvalidCredentials) {
 		c.JSON(http.StatusUnauthorized, gin.H{"error": "invalid credentials"})
 		return

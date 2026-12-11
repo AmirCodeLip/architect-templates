@@ -12,6 +12,12 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+type RegisterUserRequest struct {
+	Identifier string `json:"identifier" binding:"required"`
+	Password   string `json:"password" binding:"required"`
+	Name       string `json:"name" binding:"required"`
+}
+
 type UserHandler struct {
 	register *userUC.RegisterUserHandler
 }
@@ -26,11 +32,11 @@ func NewUserHandler(register *userUC.RegisterUserHandler) *UserHandler {
 // @Tags         users
 // @Accept       json
 // @Produce      json
-// @Param        body  body  rg_commands.RegisterUserCommand  true  "User payload"
-// @Success      201   {object}  rg_responses.CreateUserResponse
+// @Param        body  body  RegisterUserRequest  true  "User payload"
+// @Success      201   {object}  rgResponses.CreateUserResponse
 // @Router       /users [post]
 func (h *UserHandler) RegisterHandler(c *gin.Context) {
-	var req rgCommands.RegisterUserCommand
+	var req RegisterUserRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{
 			"error":   "invalid request",
@@ -39,7 +45,11 @@ func (h *UserHandler) RegisterHandler(c *gin.Context) {
 		return
 	}
 
-	userID, err := h.register.Handle(c.Request.Context(), req)
+	userID, err := h.register.Handle(c.Request.Context(), rgCommands.RegisterUserCommand{
+		Identifier: req.Identifier,
+		Password:   req.Password,
+		Name:       req.Name,
+	})
 	if errors.Is(err, uerrors.ErrUserAlreadyRegistered) {
 		c.JSON(http.StatusConflict, gin.H{"error": "user already registered"})
 		return

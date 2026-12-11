@@ -4,7 +4,7 @@
   "2": "IUserRepository",
   "3": "aggregate_root.go",
   "4": "register_user_handler.go",
-  "5": "main.go",
+  "5": "jwt_token_issuer.go",
   "6": "role.go",
   "7": "Value Objects in DDD with Go",
   "8": "Add New Feature",
@@ -14,5 +14,7 @@
   "12": "copilot-instructions.md",
   "13": "clean_ddd_module",
   "14": "AI Development Instructions",
-  "15": ".Issue"
+  "15": ".Handle",
+  "16": "router.go",
+  "17": "Q: Are persistence and infrastructure both required, and are there DDD layer problems?"
 }

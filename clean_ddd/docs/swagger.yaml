@@ -1,6 +1,16 @@
 basePath: /api
 definitions:
-  commands.RegisterUserCommand:
+  api.LoginUserRequest:
+    properties:
+      identifier:
+        type: string
+      password:
+        type: string
+    required:
+    - identifier
+    - password
+    type: object
+  api.RegisterUserRequest:
     properties:
       identifier:
         type: string
@@ -8,13 +18,10 @@ definitions:
         type: string
       password:
         type: string
-    type: object
-  commands.LoginUserCommand:
-    properties:
-      identifier:
-        type: string
-      password:
-        type: string
+    required:
+    - identifier
+    - name
+    - password
     type: object
   responses.CreateUserResponse:
     properties:
@@ -31,36 +38,8 @@ info:
   contact: {}
   description: WayFind API service
   title: WayFind API
-  version: "1.0"
+  version: '1.0'
 paths:
-  /users/login:
-    post:
-      consumes:
-      - application/json
-      description: Authenticate with an email or phone number and password
-      parameters:
-      - description: Login credentials
-        in: body
-        name: body
-        required: true
-        schema:
-          $ref: '#/definitions/commands.LoginUserCommand'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            $ref: '#/definitions/responses.LoginUserResponse'
-        "401":
-          description: Unauthorized
-          schema:
-            type: object
-            additionalProperties:
-              type: string
-      summary: Log in a user
-      tags:
-      - users
   /users:
     post:
       consumes:
@@ -72,15 +51,43 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/commands.RegisterUserCommand'
+          $ref: '#/definitions/api.RegisterUserRequest'
       produces:
       - application/json
       responses:
-        "201":
+        '201':
           description: Created
           schema:
             $ref: '#/definitions/responses.CreateUserResponse'
       summary: Create a user
+      tags:
+      - users
+  /users/login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticate with an email or phone number and password
+      parameters:
+      - description: Login credentials
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/api.LoginUserRequest'
+      produces:
+      - application/json
+      responses:
+        '200':
+          description: OK
+          schema:
+            $ref: '#/definitions/responses.LoginUserResponse'
+        '401':
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Log in a user
       tags:
       - users
 securityDefinitions:
@@ -89,4 +96,4 @@ securityDefinitions:
     in: header
     name: Authorization
     type: apiKey
-swagger: "2.0"
+swagger: '2.0'

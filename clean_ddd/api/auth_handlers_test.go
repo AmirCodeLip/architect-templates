@@ -95,6 +95,61 @@ func TestRegisterAndLoginEndpoints(t *testing.T) {
 	}
 }
 
+func TestAuthEndpointsRejectInvalidRequests(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	repo := memoryUsers.NewMemoryUserRepo()
+	hasher := apiTestPasswordHasher{}
+	engine := NewGinEngine()
+	RegisterRoutes(engine,
+		NewUserHandler(userUC.NewRegisterUserHandler(repo, hasher)),
+		NewLoginHandler(userUC.NewLoginUserHandler(repo, hasher, apiTestTokenIssuer{})),
+	)
+
+	for _, endpoint := range []struct {
+		name   string
+		path   string
+		fields map[string]string
+	}{
+		{"register", "/api/users", map[string]string{"identifier": "person@example.com", "password": "password", "name": "Person"}},
+		{"login", "/api/users/login", map[string]string{"identifier": "person@example.com", "password": "password"}},
+	} {
+		t.Run(endpoint.name, func(t *testing.T) {
+			for field := range endpoint.fields {
+				for _, invalidValue := range []string{"missing", "empty", "null"} {
+					t.Run(field+"/"+invalidValue, func(t *testing.T) {
+						payload := make(map[string]any)
+						for key, value := range endpoint.fields {
+							payload[key] = value
+						}
+						switch invalidValue {
+						case "missing":
+							delete(payload, field)
+						case "empty":
+							payload[field] = ""
+						case "null":
+							payload[field] = nil
+						}
+						body, err := json.Marshal(payload)
+						if err != nil {
+							t.Fatal(err)
+						}
+						response := requestJSON(t, engine, http.MethodPost, endpoint.path, string(body))
+						if response.Code != http.StatusBadRequest {
+							t.Fatalf("status = %d, want %d: %s", response.Code, http.StatusBadRequest, response.Body)
+						}
+					})
+				}
+			}
+			t.Run("malformed JSON", func(t *testing.T) {
+				response := requestJSON(t, engine, http.MethodPost, endpoint.path, "{")
+				if response.Code != http.StatusBadRequest {
+					t.Fatalf("status = %d, want %d", response.Code, http.StatusBadRequest)
+				}
+			})
+		})
+	}
+}
+
 func requestJSON(t *testing.T, engine http.Handler, method, path, body string) *httptest.ResponseRecorder {
 	t.Helper()
 	request := httptest.NewRequest(method, path, bytes.NewBufferString(body))

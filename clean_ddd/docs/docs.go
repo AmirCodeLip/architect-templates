@@ -35,7 +35,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/commands.LoginUserCommand"
+                            "$ref": "#/definitions/api.LoginUserRequest"
                         }
                     }
                 ],
@@ -78,7 +78,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/commands.RegisterUserCommand"
+                            "$ref": "#/definitions/api.RegisterUserRequest"
                         }
                     }
                 ],
@@ -94,13 +94,14 @@ const docTemplate = `{
         }
     },
     "definitions": {
-        "commands.RegisterUserCommand": {
+        "api.LoginUserRequest": {
             "type": "object",
+            "required": [
+                "identifier",
+                "password"
+            ],
             "properties": {
                 "identifier": {
-                    "type": "string"
-                },
-                "name": {
                     "type": "string"
                 },
                 "password": {
@@ -108,10 +109,18 @@ const docTemplate = `{
                 }
             }
         },
-        "commands.LoginUserCommand": {
+        "api.RegisterUserRequest": {
             "type": "object",
+            "required": [
+                "identifier",
+                "name",
+                "password"
+            ],
             "properties": {
                 "identifier": {
+                    "type": "string"
+                },
+                "name": {
                     "type": "string"
                 },
                 "password": {
