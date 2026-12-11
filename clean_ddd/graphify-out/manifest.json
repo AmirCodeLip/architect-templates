@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "cmd/main.go": {
-    "mtime": 1797014304.0475612,
-    "seen": 1797014328.105697,
-    "ast_hash": "55225d6f879559ee8ff9ab09bf0c25c6",
+    "mtime": 1797016586.9375525,
+    "seen": 1797016756.3581104,
+    "ast_hash": "8bfddb1cdc49e644242ab8c344d91f6c",
     "semantic_hash": ""
   },
   "docs/docs.go": {
@@ -155,24 +155,6 @@
     "ast_hash": "1728a7b1fb5baeff5eca08597ddcbcba",
     "semantic_hash": ""
   },
-  "persistence.tests/roles_test/service_test.go": {
-    "mtime": 1796829383.4530263,
-    "seen": 1796829392.4945686,
-    "ast_hash": "56db230211e672adbc22257d880fadb1",
-    "semantic_hash": ""
-  },
-  "persistence/memory/roles/memory_role_repo.go": {
-    "mtime": 1796829074.0692098,
-    "seen": 1796829392.4945712,
-    "ast_hash": "c4428940b58ede7211854314d631a90d",
-    "semantic_hash": ""
-  },
-  "persistence/memory/users/memory_user_repo.go": {
-    "mtime": 1797014316.8601897,
-    "seen": 1797014328.1057997,
-    "ast_hash": "e6afa0c7fc40f870d1ab0314bf5375c3",
-    "semantic_hash": ""
-  },
   "pkg/aggregate_root.go": {
     "mtime": 1796829730.8637872,
     "seen": 1796829748.8099146,
@@ -192,9 +174,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1796850479.3110294,
-    "seen": 1797014328.1058228,
-    "ast_hash": "0a2f5a311b8e3454f08c87db27291cda",
+    "mtime": 1797016681.6545677,
+    "seen": 1797016756.3581743,
+    "ast_hash": "67556c45739286ce85d16814104f30d7",
     "semantic_hash": ""
   },
   "docs/value-objects.md": {
@@ -288,9 +270,9 @@
     "semantic_hash": ""
   },
   "application/users/user_auth_handlers_test.go": {
-    "mtime": 1797014316.8770945,
-    "seen": 1797014328.1056936,
-    "ast_hash": "8ea22e4057b85de47b7aac802a0f81a4",
+    "mtime": 1797016412.402491,
+    "seen": 1797016756.3581085,
+    "ast_hash": "3db04019792b6d8f3269c80f4951d39c",
     "semantic_hash": ""
   },
   "infrastructure/security/jwt_token_issuer.go": {
@@ -306,9 +288,9 @@
     "semantic_hash": ""
   },
   ".github/skills/add-new-feature/SKILL.md": {
-    "mtime": 1797012344.3510194,
-    "seen": 1797014328.1058195,
-    "ast_hash": "ef8b5f4e8106516814507c9ecd88d345",
+    "mtime": 1797016712.8222332,
+    "seen": 1797016756.3581727,
+    "ast_hash": "6cf8f3f27d30503ab57905a2ef981dee",
     "semantic_hash": ""
   },
   "application/AGENTS.md": {
@@ -317,22 +299,16 @@
     "ast_hash": "0a1bfdcdce0229145ff3c076b0012c31",
     "semantic_hash": ""
   },
-  "persistence/AGENTS.md": {
-    "mtime": 1796850447.8596392,
-    "seen": 1797014328.1058366,
-    "ast_hash": "e25ad2218c7641e2b6671ba13dbc8df6",
-    "semantic_hash": ""
-  },
   "skills/add-new-feature/SKILL.md": {
-    "mtime": 1797010145.8269491,
-    "seen": 1797014328.1058397,
-    "ast_hash": "ef8b5f4e8106516814507c9ecd88d345",
+    "mtime": 1797016708.7617266,
+    "seen": 1797016756.3581858,
+    "ast_hash": "6cf8f3f27d30503ab57905a2ef981dee",
     "semantic_hash": ""
   },
   "api/auth_handlers_test.go": {
-    "mtime": 1797015666.4446995,
-    "seen": 1797015714.0163507,
-    "ast_hash": "de23766971f4cde3840f3af6eeece048",
+    "mtime": 1797016627.7383876,
+    "seen": 1797016756.3580747,
+    "ast_hash": "c72aead5ba74c0505000aeec11e64e91",
     "semantic_hash": ""
   },
   "domain/users/value_objects/phone_test.go": {
@@ -345,6 +321,30 @@
     "mtime": 1797015215.1245925,
     "seen": 1797015714.0164874,
     "ast_hash": "66b75f6217012f51e458a4e934f0d34d",
+    "semantic_hash": ""
+  },
+  "infrastructure/persistence/memory/roles/memory_role_repo.go": {
+    "mtime": 1796829074.0692098,
+    "seen": 1797016756.3581522,
+    "ast_hash": "c4428940b58ede7211854314d631a90d",
+    "semantic_hash": ""
+  },
+  "infrastructure/persistence/memory/users/memory_user_repo.go": {
+    "mtime": 1797014316.8601897,
+    "seen": 1797016756.358154,
+    "ast_hash": "e6afa0c7fc40f870d1ab0314bf5375c3",
+    "semantic_hash": ""
+  },
+  "infrastructure/roles_test/service_test.go": {
+    "mtime": 1797016555.5852346,
+    "seen": 1797016756.3581557,
+    "ast_hash": "424efda4cbc9e0b759008b05652a457e",
+    "semantic_hash": ""
+  },
+  "infrastructure/persistence/AGENTS.md": {
+    "mtime": 1796850447.8596392,
+    "seen": 1797016756.3581836,
+    "ast_hash": "e25ad2218c7641e2b6671ba13dbc8df6",
     "semantic_hash": ""
   }
 }

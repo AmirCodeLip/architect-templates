@@ -8,7 +8,7 @@ import (
 	"testing"
 
 	userUC "clean_ddd_module/application/users"
-	memoryUsers "clean_ddd_module/persistence/memory/users"
+	memoryUsers "clean_ddd_module/infrastructure/persistence/memory/users"
 
 	"github.com/gin-gonic/gin"
 )

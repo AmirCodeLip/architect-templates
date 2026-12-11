@@ -3,10 +3,11 @@ package roles_test
 import (
 	permissions_dm "clean_ddd_module/domain/permissions/domain_models"
 	roles_dm "clean_ddd_module/domain/roles/domain_models"
-	repo "clean_ddd_module/persistence/memory/roles"
+	repo "clean_ddd_module/infrastructure/persistence/memory/roles"
 	"context"
-	"github.com/google/uuid"
 	"testing"
+
+	"github.com/google/uuid"
 )
 
 func TestSaveRole(t *testing.T) {

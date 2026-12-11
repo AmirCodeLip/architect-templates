@@ -8,7 +8,7 @@ import (
 	usercommands "clean_ddd_module/application/users/commands"
 	uerrors "clean_ddd_module/domain/users/errors"
 	uvo "clean_ddd_module/domain/users/value_objects"
-	"clean_ddd_module/persistence/memory/users"
+	"clean_ddd_module/infrastructure/persistence/memory/users"
 )
 
 type testPasswordHasher struct{}

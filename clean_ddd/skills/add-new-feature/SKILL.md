@@ -14,7 +14,7 @@ Follow these steps in order. Do not skip any step.
 ### 1. Read Project Instructions
 
 - Read `AGENTS.md` before making any changes.
-- Read relevant scoped instructions, especially (`domain/AGENTS.md`, `persistence/AGENTS.md`, `application/AGENTS.md`).
+- Read relevant scoped instructions, especially (`domain/AGENTS.md`, `infrastructure/persistence/AGENTS.md`, `application/AGENTS.md`).
 - Follow the project's existing architecture and naming conventions.
 
 ### 2. Collect Input Variables
@@ -60,7 +60,7 @@ Implement only:
 - Create the repository interface under `domain/{feature}/` only if it does not already exist.
 
 **Persistence**
-- Create the in-memory repository under `persistence/memory/{feature}/`.
+- Create the in-memory repository under `infrastructure/persistence/memory/{feature}/`.
 - Implement the existing domain repository interface; keep business rules in the Domain layer.
 - Follow neighboring repositories for concurrency safety, error behavior, and method naming.
 - Add focused tests for the repository behavior.
@@ -69,7 +69,7 @@ Implement only:
 - Create a separate `application/{feature}` folder for each feature.
 - Implement separate handler methods for each operation: `Read`, `Write`, and `Delete`.
 
-For example, the Airport feature uses `domain/airports/domain_models/airport.go`, `domain/airports/airport_repository.go`, and `persistence/memory/airports/`. In Go, use the project's `IAirportRepository` naming for repository.
+For example, the Airport feature uses `domain/airports/domain_models/airport.go`, `domain/airports/airport_repository.go`, and `infrastructure/persistence/memory/airports/`. In Go, use the project's `IAirportRepository` naming for repository.
 
 ### 5. Verify
 
