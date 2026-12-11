@@ -80,8 +80,9 @@ For example, the Airport feature uses `domain/airports/domain_models/airport.go`
 
 ## Scope
 
-- Implement Domain and Persistence only.
-- Do not implement Application or API layers.
+- Implement Domain and Persistence.
+- Implement Application layer handlers for the new feature.
+- Do implement API layers.
 - Do not modify unrelated files.
 
 ## Input Variables
