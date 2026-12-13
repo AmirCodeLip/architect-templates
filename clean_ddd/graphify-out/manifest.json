@@ -346,5 +346,119 @@
     "seen": 1797016756.3581836,
     "ast_hash": "e25ad2218c7641e2b6671ba13dbc8df6",
     "semantic_hash": ""
+  },
+  "application/products/commands/delete_product_command.go": {
+    "mtime": 1797019603.1918359,
+    "seen": 1797019614.6728635,
+    "ast_hash": "c3d8c90f50c142dea7075ccc840018d8",
+    "semantic_hash": ""
+  },
+  "application/products/commands/read_product_command.go": {
+    "mtime": 1797019603.1903892,
+    "seen": 1797019614.6728678,
+    "ast_hash": "d6ec7c4b5de618f90c21064f7bd2dca4",
+    "semantic_hash": ""
+  },
+  "application/products/commands/write_product_command.go": {
+    "mtime": 1797019603.1903892,
+    "seen": 1797019614.6728709,
+    "ast_hash": "9df125a0babf73908c3ad3e8257701bd",
+    "semantic_hash": ""
+  },
+  "application/products/delete_product_handler.go": {
+    "mtime": 1797019603.162812,
+    "seen": 1797019614.672874,
+    "ast_hash": "a20079622498caa20c504fc93caef81e",
+    "semantic_hash": ""
+  },
+  "application/products/product_handlers_test.go": {
+    "mtime": 1797019603.1633227,
+    "seen": 1797019614.6728776,
+    "ast_hash": "3b3d1382956e3d58a111da14145f7fbd",
+    "semantic_hash": ""
+  },
+  "application/products/read_product_handler.go": {
+    "mtime": 1797019603.1593254,
+    "seen": 1797019614.6728806,
+    "ast_hash": "bbd6df776b0dbfae4fd84c503e9b88e8",
+    "semantic_hash": ""
+  },
+  "application/products/responses/delete_product_response.go": {
+    "mtime": 1797019603.1593254,
+    "seen": 1797019614.6728842,
+    "ast_hash": "7b24af638d01640d6cc3c04de665094b",
+    "semantic_hash": ""
+  },
+  "application/products/responses/read_product_response.go": {
+    "mtime": 1797019603.16003,
+    "seen": 1797019614.6728876,
+    "ast_hash": "0281657a641975db82409ebea55390fd",
+    "semantic_hash": ""
+  },
+  "application/products/responses/write_product_response.go": {
+    "mtime": 1797019603.16104,
+    "seen": 1797019614.6728914,
+    "ast_hash": "a22caa6bc14af5e3f842f9455eda4447",
+    "semantic_hash": ""
+  },
+  "application/products/write_product_handler.go": {
+    "mtime": 1797019603.16104,
+    "seen": 1797019614.672895,
+    "ast_hash": "800fca5a198e2f89a352cfdddba3f068",
+    "semantic_hash": ""
+  },
+  "domain/products/domain_models/product.go": {
+    "mtime": 1797019603.162042,
+    "seen": 1797019614.6730037,
+    "ast_hash": "aaf89646973a7c603a50890109074325",
+    "semantic_hash": ""
+  },
+  "domain/products/domain_models/product_test.go": {
+    "mtime": 1797019603.158779,
+    "seen": 1797019614.6730068,
+    "ast_hash": "9e4c45c6ffbd2486b790ec3e368836ea",
+    "semantic_hash": ""
+  },
+  "domain/products/enums/product_status.go": {
+    "mtime": 1797019603.177691,
+    "seen": 1797019614.67301,
+    "ast_hash": "d2acb5a2563251d6e65f975295649706",
+    "semantic_hash": ""
+  },
+  "domain/products/errors/errors.go": {
+    "mtime": 1797019603.16104,
+    "seen": 1797019614.6730132,
+    "ast_hash": "778f1914f6bc4458c45a13d2b2ba09e7",
+    "semantic_hash": ""
+  },
+  "domain/products/product_repository.go": {
+    "mtime": 1797019603.16003,
+    "seen": 1797019614.6730163,
+    "ast_hash": "cf1d064bbd737bce45cb0250f853d7dd",
+    "semantic_hash": ""
+  },
+  "domain/products/value_objects/money.go": {
+    "mtime": 1797019603.1633227,
+    "seen": 1797019614.6730196,
+    "ast_hash": "896c5c62526a3bc933f2c0b82fe1bd35",
+    "semantic_hash": ""
+  },
+  "domain/products/value_objects/product_id.go": {
+    "mtime": 1797019603.162042,
+    "seen": 1797019614.6730235,
+    "ast_hash": "405e404efa2d40c31f863ff490bbb7bf",
+    "semantic_hash": ""
+  },
+  "infrastructure/persistence/memory/products/memory_product_repo.go": {
+    "mtime": 1797019603.16104,
+    "seen": 1797019614.6730936,
+    "ast_hash": "6e59db5f6527ee36618580d77329dc52",
+    "semantic_hash": ""
+  },
+  "infrastructure/persistence/memory/products/memory_product_repo_test.go": {
+    "mtime": 1797019603.162812,
+    "seen": 1797019614.6730967,
+    "ast_hash": "2e3892e739a39d51b65a549fb204570a",
+    "semantic_hash": ""
   }
 }
