@@ -1,8 +1,9 @@
 package main
 
 import (
-	api "clean_ddd_module/api"
 	rg_command_handlers "clean_ddd_module/internal/application/users"
+	httpL "clean_ddd_module/internal/delivery/http"
+	"clean_ddd_module/internal/delivery/http/handlers"
 	"clean_ddd_module/internal/domain"
 	memory_repos "clean_ddd_module/internal/infrastructure/persistence/memory/users"
 	"clean_ddd_module/internal/infrastructure/security"
@@ -42,16 +43,16 @@ func main() {
 			func(config domain.Config) (rg_command_handlers.TokenIssuer, error) {
 				return security.NewJWTTokenIssuer(config.JWTSecret, 15*time.Minute)
 			},
-			api.NewGinEngine,
-			api.NewHTTPServer,
+			httpL.NewGinEngine,
+			httpL.NewHTTPServer,
 			memory_repos.NewMemoryUserRepo,
 			rg_command_handlers.NewRegisterUserHandler,
 			rg_command_handlers.NewLoginUserHandler,
-			api.NewUserHandler,
-			api.NewLoginHandler,
+			handlers.NewUserHandler,
+			handlers.NewLoginHandler,
 		),
 		fx.Invoke(
-			api.RegisterRoutes,
+			httpL.RegisterAllRoutes,
 			func(*http.Server) {},
 		),
 	).Run()

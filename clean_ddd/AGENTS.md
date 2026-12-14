@@ -14,6 +14,7 @@
 Read all sub dirs and rules before start.
 1. internal\domain\AGENTS.md
 2. internal\infrastructure\persistence\AGENTS.md
+3. internal\application\AGENTS.md 
 
 ## Important Rules
 

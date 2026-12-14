@@ -1,4 +1,4 @@
-package api
+package handlers
 
 import (
 	userUC "clean_ddd_module/internal/application/users"
