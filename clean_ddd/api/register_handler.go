@@ -1,11 +1,11 @@
 package api
 
 import (
-	userUC "clean_ddd_module/application/users"
-	rgCommands "clean_ddd_module/application/users/commands"
-	rgResponses "clean_ddd_module/application/users/responses"
-	uerrors "clean_ddd_module/domain/users/errors"
-	uvo "clean_ddd_module/domain/users/value_objects"
+	userUC "clean_ddd_module/internal/application/users"
+	rgCommands "clean_ddd_module/internal/application/users/commands"
+	rgResponses "clean_ddd_module/internal/application/users/responses"
+	uerrors "clean_ddd_module/internal/domain/users/errors"
+	uvo "clean_ddd_module/internal/domain/users/value_objects"
 	"errors"
 	"net/http"
 

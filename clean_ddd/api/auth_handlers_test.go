@@ -7,8 +7,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	userUC "clean_ddd_module/application/users"
-	memoryUsers "clean_ddd_module/infrastructure/persistence/memory/users"
+	userUC "clean_ddd_module/internal/application/users"
+	memoryUsers "clean_ddd_module/internal/infrastructure/persistence/memory/users"
 
 	"github.com/gin-gonic/gin"
 )

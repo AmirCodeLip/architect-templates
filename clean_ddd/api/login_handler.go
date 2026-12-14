@@ -1,8 +1,8 @@
 package api
 
 import (
-	userUC "clean_ddd_module/application/users"
-	userCommands "clean_ddd_module/application/users/commands"
+	userUC "clean_ddd_module/internal/application/users"
+	userCommands "clean_ddd_module/internal/application/users/commands"
 	"errors"
 	"net/http"
 

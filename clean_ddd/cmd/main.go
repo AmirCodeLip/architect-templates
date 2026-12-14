@@ -2,9 +2,9 @@ package main
 
 import (
 	api "clean_ddd_module/api"
-	rg_command_handlers "clean_ddd_module/application/users"
-	memory_repos "clean_ddd_module/infrastructure/persistence/memory/users"
-	"clean_ddd_module/infrastructure/security"
+	rg_command_handlers "clean_ddd_module/internal/application/users"
+	memory_repos "clean_ddd_module/internal/infrastructure/persistence/memory/users"
+	"clean_ddd_module/internal/infrastructure/security"
 	"fmt"
 	"net/http"
 	"os"
