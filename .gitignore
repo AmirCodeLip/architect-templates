@@ -23,3 +23,5 @@ go.work.sum
 
 # env file
 .env
+clean_ddd/graphify-out/*
+clean_ddd/config.yaml

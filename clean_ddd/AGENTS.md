@@ -12,8 +12,8 @@
 ## Read All Sub Rules
 
 Read all sub dirs and rules before start.
-1. domain\AGENTS.md
-2. infrastructure\persistence\AGENTS.md
+1. internal\domain\AGENTS.md
+2. internal\infrastructure\persistence\AGENTS.md
 
 ## Important Rules
 

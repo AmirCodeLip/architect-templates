@@ -3,6 +3,7 @@ package main
 import (
 	api "clean_ddd_module/api"
 	rg_command_handlers "clean_ddd_module/internal/application/users"
+	"clean_ddd_module/internal/domain"
 	memory_repos "clean_ddd_module/internal/infrastructure/persistence/memory/users"
 	"clean_ddd_module/internal/infrastructure/security"
 	"fmt"
@@ -11,6 +12,7 @@ import (
 	"time"
 
 	"go.uber.org/fx"
+	"gopkg.in/yaml.v2"
 )
 
 // @title           WayFind API
@@ -25,19 +27,20 @@ import (
 func main() {
 	fx.New(
 		fx.Provide(
-			func() (rg_command_handlers.PasswordHasher, error) {
-				secret, err := requiredSecret("PASSWORD_HASH_SECRET")
-				if err != nil {
-					return nil, err
-				}
-				return security.NewHMACPasswordHasher(secret)
+			func() (domain.Config, error) {
+				return loadConfig("../config.yaml")
 			},
-			func() (rg_command_handlers.TokenIssuer, error) {
-				secret, err := requiredSecret("JWT_SECRET")
+			func(config domain.Config) (rg_command_handlers.PasswordHasher, error) {
+				var hasher rg_command_handlers.PasswordHasher
+				passwordHasher, err := security.NewHMACPasswordHasher(config.PasswordHashSecret)
 				if err != nil {
-					return nil, err
+					return nil, fmt.Errorf("create password hasher: %w", err)
 				}
-				return security.NewJWTTokenIssuer(secret, 15*time.Minute)
+				hasher = passwordHasher
+				return hasher, nil
+			},
+			func(config domain.Config) (rg_command_handlers.TokenIssuer, error) {
+				return security.NewJWTTokenIssuer(config.JWTSecret, 15*time.Minute)
 			},
 			api.NewGinEngine,
 			api.NewHTTPServer,
@@ -54,13 +57,29 @@ func main() {
 	).Run()
 }
 
-func requiredSecret(name string) (string, error) {
-	secret, ok := os.LookupEnv(name)
-	if !ok {
-		return "", fmt.Errorf("%s must be set", name)
+func loadConfig(path string) (domain.Config, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return domain.Config{}, fmt.Errorf("read config file %q: %w", path, err)
 	}
-	if len(secret) < 32 {
-		return "", fmt.Errorf("%s must be at least 32 bytes", name)
+
+	var config domain.Config
+	if err := yaml.Unmarshal(data, &config); err != nil {
+		return domain.Config{}, fmt.Errorf("parse config file %q: %w", path, err)
 	}
-	return secret, nil
+
+	if config.PasswordHashSecret == "" {
+		return domain.Config{}, fmt.Errorf("PASSWORD_HASH_SECRET must be set in %q", path)
+	}
+	if len(config.PasswordHashSecret) < 32 {
+		return domain.Config{}, fmt.Errorf("PASSWORD_HASH_SECRET must be at least 32 bytes")
+	}
+	if config.JWTSecret == "" {
+		return domain.Config{}, fmt.Errorf("JWT_SECRET must be set in %q", path)
+	}
+	if len(config.JWTSecret) < 32 {
+		return domain.Config{}, fmt.Errorf("JWT_SECRET must be at least 32 bytes")
+	}
+
+	return config, nil
 }

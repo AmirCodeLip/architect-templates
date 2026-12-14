@@ -15,9 +15,9 @@ func NewGinEngine() *gin.Engine {
 
 // RegisterRoutes mounts the route onto the engine.
 // This function will be registered with fx.Invoke.
-func RegisterRoutes(engine *gin.Engine, userHandler *UserHandler, loginHandler *LoginHandler) {
+func RegisterRoutes(engine *gin.Engine, userHandler *UserHandler) {
 	engine.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 	engine.POST("/api/users", userHandler.RegisterHandler)
-	engine.POST("/api/users/login", loginHandler.LoginHandler)
+	// engine.POST("/api/users/login", loginHandler.LoginHandler) , loginHandler *LoginHandler
 	engine.GET("/", HealthCheck)
 }
