@@ -14,15 +14,26 @@ func NewGinEngine() *gin.Engine {
 	return gin.Default()
 }
 
-func RegisterAuthRoutes(engine *gin.Engine, userHandler *handlers.UserHandler) {
-	engine.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
-	engine.POST("/api/users", userHandler.RegisterHandler)
-	// engine.POST("/api/users/login", loginHandler.LoginHandler) , loginHandler *LoginHandler
+func RegisterAuthRoutes(engine *gin.Engine, userHandler *handlers.UserHandler, loginHandler *handlers.LoginHandler) {
+	// engine.POST("/api/users", userHandler.RegisterHandler)
+	api := engine.Group("/api")
+	{
+		users := api.Group("/users")
+		{
+			users.POST("", userHandler.RegisterHandler)
+		}
+
+		auth := api.Group("/auth")
+		{
+			auth.POST("/login", loginHandler.LoginHandler)
+		}
+	}
 }
 
 // RegisterRoutes mounts the route onto the engine.
 // This function will be registered with fx.Invoke.
-func RegisterAllRoutes(engine *gin.Engine, userHandler *handlers.UserHandler) {
-	RegisterAuthRoutes(engine, userHandler)
+func RegisterAllRoutes(engine *gin.Engine, userHandler *handlers.UserHandler, loginHandler *handlers.LoginHandler) {
+	RegisterAuthRoutes(engine, userHandler, loginHandler)
 	engine.GET("/", handlers.HealthCheck)
+	engine.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 }

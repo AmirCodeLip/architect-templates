@@ -31,7 +31,7 @@ func NewLoginHandler(login *userUC.LoginUserHandler) *LoginHandler {
 // @Param        body  body  LoginUserRequest  true  "Login credentials"
 // @Success      200   {object}  responses.LoginUserResponse
 // @Failure      401   {object}  map[string]string
-// @Router       /users/login [post]
+// @Router       /auth/login [post]
 func (h *LoginHandler) LoginHandler(c *gin.Context) {
 	var req LoginUserRequest
 	if err := c.ShouldBindJSON(&req); err != nil {

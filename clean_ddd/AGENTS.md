@@ -26,3 +26,7 @@ Read all sub dirs and rules before start.
 6. Do not move or modify unrelated files.
 7. If the requested implementation conflicts with these rules, explain the conflict before proceeding.
 8. Never create a new folder if an appropriate existing folder already exists.
+9. After implementing the application layer, add the HTTP delivery layer for the feature.
+10. For each feature, create a folder under `internal/delivery/http/handlers/<feature>/`.
+11. For each HTTP action, create a separate handler file in that feature folder, for example `handlers/products/add_handler.go`, `handlers/products/edit_handler.go`, and `handlers/products/delete_handler.go`.
+12. Register every new feature handler with the application routes in `internal/delivery/http/router.go` after the handler files are created.

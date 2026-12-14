@@ -71,6 +71,12 @@ Implement only:
 
 For example, the Airport feature uses `domain/airports/domain_models/airport.go`, `domain/airports/airport_repository.go`, and `infrastructure/persistence/memory/airports/`. In Go, use the project's `IAirportRepository` naming for repository.
 
+**HTTP Delivery**
+- After the application layer is implemented, add the HTTP delivery layer.
+- Create `internal/delivery/http/handlers/{feature}/` for the feature.
+- Create one handler file per action, for example `internal/delivery/http/handlers/{feature}/add_handler.go`, `edit_handler.go`, and `delete_handler.go`.
+- Register the handlers and their routes in `internal/delivery/http/router.go`.
+
 ### 5. Verify
 
 - Run `gofmt` on changed Go files and targeted `go test` commands for the affected packages.

@@ -9,41 +9,7 @@
     "host": "localhost:8080",
     "basePath": "/api",
     "paths": {
-        "/users": {
-            "post": {
-                "description": "Register a new user",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "users"
-                ],
-                "summary": "Create a user",
-                "parameters": [
-                    {
-                        "description": "User payload",
-                        "name": "body",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/api.RegisterUserRequest"
-                        }
-                    }
-                ],
-                "responses": {
-                    "201": {
-                        "description": "Created",
-                        "schema": {
-                            "$ref": "#/definitions/responses.CreateUserResponse"
-                        }
-                    }
-                }
-            }
-        },
-        "/users/login": {
+        "/auth/login": {
             "post": {
                 "description": "Authenticate with an email or phone number and password",
                 "consumes": [
@@ -63,7 +29,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/api.LoginUserRequest"
+                            "$ref": "#/definitions/handlers.LoginUserRequest"
                         }
                     }
                 ],
@@ -85,10 +51,44 @@
                     }
                 }
             }
+        },
+        "/users": {
+            "post": {
+                "description": "Register a new user",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "users"
+                ],
+                "summary": "Create a user",
+                "parameters": [
+                    {
+                        "description": "User payload",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/handlers.RegisterUserRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/responses.CreateUserResponse"
+                        }
+                    }
+                }
+            }
         }
     },
     "definitions": {
-        "api.LoginUserRequest": {
+        "handlers.LoginUserRequest": {
             "type": "object",
             "required": [
                 "identifier",
@@ -103,7 +103,7 @@
                 }
             }
         },
-        "api.RegisterUserRequest": {
+        "handlers.RegisterUserRequest": {
             "type": "object",
             "required": [
                 "identifier",

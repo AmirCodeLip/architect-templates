@@ -15,7 +15,7 @@ const docTemplate = `{
     "host": "{{.Host}}",
     "basePath": "{{.BasePath}}",
     "paths": {
-        "/users/login": {
+        "/auth/login": {
             "post": {
                 "description": "Authenticate with an email or phone number and password",
                 "consumes": [
@@ -35,7 +35,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/api.LoginUserRequest"
+                            "$ref": "#/definitions/handlers.LoginUserRequest"
                         }
                     }
                 ],
@@ -78,7 +78,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/api.RegisterUserRequest"
+                            "$ref": "#/definitions/handlers.RegisterUserRequest"
                         }
                     }
                 ],
@@ -94,7 +94,7 @@ const docTemplate = `{
         }
     },
     "definitions": {
-        "api.LoginUserRequest": {
+        "handlers.LoginUserRequest": {
             "type": "object",
             "required": [
                 "identifier",
@@ -109,7 +109,7 @@ const docTemplate = `{
                 }
             }
         },
-        "api.RegisterUserRequest": {
+        "handlers.RegisterUserRequest": {
             "type": "object",
             "required": [
                 "identifier",
